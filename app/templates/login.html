@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - SneakerResell</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <h1>👟 SNEAKER RESELL</h1>
+        <div><a href="/">Inicio</a></div>
+    </nav>
+    <div class="container">
+        <h2>Iniciar sesión</h2>
+        <form method="POST">
+            {% if error %}<p class="error">{{ error }}</p>{% endif %}
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Contraseña" required>
+            <button type="submit">Entrar</button>
+            <a href="/register">¿No tienes cuenta? Regístrate</a>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>SneakerResell</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <h1>👟 SNEAKER RESELL</h1>
+        <div>
+            <a href="/sell">Vender</a>
+            <a href="/inbox">Bandeja</a>
+            <a href="/chat">🤖 Asistente</a>
+            <a href="/login">Login</a>
+            <a href="/logout">Cerrar sesión</a>
+        </div>
+    </nav>
+    <div class="container">
+        <h2>Zapatos en venta</h2>
+        {% if sneakers %}
+        <div class="grid">
+            {% for sneaker in sneakers %}
+            <div class="card">
+                {% if sneaker.image %}
+                <img src="{{ url_for('static', filename='uploads/' + sneaker.image) }}"
+                     style="width:100%; height:200px; object-fit:cover; border-radius:8px; margin-bottom:10px;">
+                {% else %}
+                <div style="width:100%; height:200px; background:#f0f0f0; border-radius:8px; margin-bottom:10px; display:flex; align-items:center; justify-content:center; color:#aaa; font-size:2rem;">
+                    👟
+                </div>
+                {% endif %}
+                <h3>{{ sneaker.brand }} {{ sneaker.model }}</h3>
+                <p class="price">${{ sneaker.price }}</p>
+                <p>Talla: {{ sneaker.size }}</p>
+                <span class="condition">{{ sneaker.condition }}</span>
+                <p style="margin-top:10px;">{{ sneaker.description }}</p>
+                <p style="margin-top:10px; font-size:0.8rem; color:#aaa;">Vendedor: {{ sneaker.seller.username }}</p>
+                <a href="/sneaker/{{ sneaker.id }}" style="display:block; margin-top:15px; text-align:center; background:#ff6b00; color:white; padding:8px; border-radius:8px; text-decoration:none; font-weight:bold;">Ver detalles</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty">No hay zapatos publicados aún. ¡Sé el primero!</p>
+        {% endif %}
+    </div>
+</body>
+</html>

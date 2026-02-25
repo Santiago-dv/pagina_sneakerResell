@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Asistente - SneakerResell</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .chat-box {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        .messages {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .msg {
+            padding: 10px 15px;
+            border-radius: 18px;
+            max-width: 75%;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        .msg.user {
+            background: #ff6b00;
+            color: white;
+            align-self: flex-end;
+        }
+        .msg.bot {
+            background: #f0f0f0;
+            color: #333;
+            align-self: flex-start;
+        }
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+        .input-area input {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        .input-area button {
+            width: auto;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>👟 SNEAKER RESELL</h1>
+        <div>
+            <a href="/">Inicio</a>
+            <a href="/inbox">Bandeja</a>
+            <a href="/logout">Cerrar sesión</a>
+        </div>
+    </nav>
+    <div class="container">
+        <h2>🤖 Asistente de compras</h2>
+        <div class="chat-box">
+            <div class="messages" id="messages">
+                <div class="msg bot">¡Hola! Soy tu asistente de sneakers. ¿Qué tipo de zapato estás buscando? 👟</div>
+            </div>
+            <div class="input-area">
+                <input type="text" id="userInput" placeholder="Escribe tu mensaje..." onkeydown="if(event.key==='Enter') sendMessage()">
+                <button onclick="sendMessage()">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function sendMessage() {
+            const input = document.getElementById('userInput');
+            const messages = document.getElementById('messages');
+            const text = input.value.trim();
+            if (!text) return;
+
+            messages.innerHTML += `<div class="msg user">${text}</div>`;
+            input.value = '';
+            messages.scrollTop = messages.scrollHeight;
+
+            messages.innerHTML += `<div class="msg bot" id="typing">Escribiendo...</div>`;
+
+            const response = await fetch('/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: text })
+            });
+
+            const data = await response.json();
+            document.getElementById('typing').remove();
+            messages.innerHTML += `<div class="msg bot">${data.reply}</div>`;
+            messages.scrollTop = messages.scrollHeight;
+        }
+    </script>
+</body>
+</html>

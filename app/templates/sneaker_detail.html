@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ sneaker.brand }} {{ sneaker.model }} - SneakerResell</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <h1>👟 SNEAKER RESELL</h1>
+        <div>
+            <a href="/">Inicio</a>
+            <a href="/inbox">Bandeja</a>
+            <a href="/logout">Cerrar sesión</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="card" style="max-width: 600px; margin: 0 auto;">
+            {% if sneaker.image %}
+            <img src="{{ url_for('static', filename='uploads/' + sneaker.image) }}"
+                 style="width:100%; height:300px; object-fit:cover; border-radius:8px; margin-bottom:20px;">
+            {% else %}
+            <div style="width:100%; height:300px; background:#f0f0f0; border-radius:8px; margin-bottom:20px; display:flex; align-items:center; justify-content:center; color:#aaa; font-size:4rem;">
+                👟
+            </div>
+            {% endif %}
+
+            <h2>{{ sneaker.brand }} {{ sneaker.model }}</h2>
+            <p class="price">${{ sneaker.price }}</p>
+            <p>Talla: {{ sneaker.size }}</p>
+            <span class="condition">{{ sneaker.condition }}</span>
+            <p style="margin-top: 15px;">{{ sneaker.description }}</p>
+            <p style="margin-top: 10px; color: #aaa; font-size: 0.85rem;">Vendedor: {{ sneaker.seller.username }}</p>
+
+            <hr style="margin: 20px 0;">
+
+            <h3 style="margin-bottom: 15px;">Contactar al vendedor</h3>
+            <form method="POST" action="/sneaker/{{ sneaker.id }}/contact">
+                <textarea name="body" placeholder="Escribe tu mensaje aquí..." rows="4" required></textarea>
+                <button type="submit">Enviar mensaje</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

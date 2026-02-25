@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro - SneakerResell</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <h1>👟 SNEAKER RESELL</h1>
+        <div><a href="/">Inicio</a></div>
+    </nav>
+    <div class="container">
+        <h2>Crear cuenta</h2>
+        <form method="POST">
+            <input type="text" name="username" placeholder="Usuario" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Contraseña" required>
+            <button type="submit">Registrarse</button>
+            <a href="/login">¿Ya tienes cuenta? Inicia sesión</a>
+        </form>
+    </div>
+</body>
+</html>

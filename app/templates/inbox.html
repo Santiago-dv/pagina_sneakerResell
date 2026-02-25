@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bandeja - SneakerResell</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .message-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            border-left: 4px solid #ff6b00;
+        }
+        .message-card p { margin: 5px 0; font-size: 0.9rem; color: #555; }
+        .message-card .meta { font-size: 0.8rem; color: #aaa; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 25px; }
+        .tab { padding: 8px 20px; border-radius: 20px; background: #eee; cursor: pointer; text-decoration: none; color: #333; font-size: 0.9rem; }
+        .tab.active { background: #ff6b00; color: white; }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>👟 SNEAKER RESELL</h1>
+        <div>
+            <a href="/">Inicio</a>
+            <a href="/logout">Cerrar sesión</a>
+        </div>
+    </nav>
+    <div class="container">
+        <h2>Bandeja de mensajes</h2>
+
+        <h3 style="margin-bottom: 15px;">📥 Recibidos</h3>
+        {% if received %}
+            {% for msg in received %}
+            <div class="message-card">
+                <p><strong>De:</strong> {{ msg.sender.username }}</p>
+                <p><strong>Zapato:</strong> {{ msg.sneaker.brand }} {{ msg.sneaker.model }}</p>
+                <p style="margin-top: 10px;">{{ msg.body }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty">No tienes mensajes recibidos.</p>
+        {% endif %}
+
+        <h3 style="margin: 30px 0 15px;">📤 Enviados</h3>
+        {% if sent %}
+            {% for msg in sent %}
+            <div class="message-card" style="border-left-color: #333;">
+                <p><strong>Para:</strong> {{ msg.receiver.username }}</p>
+                <p><strong>Zapato:</strong> {{ msg.sneaker.brand }} {{ msg.sneaker.model }}</p>
+                <p style="margin-top: 10px;">{{ msg.body }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty">No has enviado mensajes.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
